@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juego de Sostenibilidad 🌱</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #e8f5e9; text-align: center; }
+    h1 { color: #2e7d32; }
+    .quiz-box { background: white; padding: 20px; margin: 20px auto; width: 60%; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);}
+    button { margin: 5px; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; }
+    .correct { background: #66bb6a; color: white; }
+    .wrong { background: #ef5350; color: white; }
+  </style>
+</head>
+<body>
+  <h1>🌍 Juego de la Sostenibilidad</h1>
+  <div class="quiz-box">
+    <p id="question">Pregunta aparecerá aquí</p>
+    <div id="answers"></div>
+    <p id="feedback"></p>
+  </div>
+  <script>
+    const preguntas = [
+      {
+        q: "¿Qué significa sostenibilidad?",
+        opciones: [
+          "Satisfacer necesidades presentes sin comprometer las del futuro",
+          "Usar todos los recursos disponibles rápidamente",
+          "Fomentar solo el crecimiento económico"
+        ],
+        correcta: 0
+      },
+      {
+        q: "¿Qué grupo creó el Club de Roma en 1968?",
+        opciones: [
+          "Un club de fútbol europeo",
+          "Un grupo de expertos que alertó sobre problemas globales",
+          "Una asociación de empresas tecnológicas"
+        ],
+        correcta: 1
+      },
+      {
+        q: "¿Qué documento definió en 1987 el desarrollo sostenible?",
+        opciones: [
+          "Cumbre de Estocolmo",
+          "Informe Meadows",
+          "Informe Brundtland"
+        ],
+        correcta: 2
+      },
+      {
+        q: "¿Qué sucedió en la Cumbre de Río de 1992?",
+        opciones: [
+          "Se firmaron acuerdos sobre medioambiente, biodiversidad y bosques",
+          "Se lanzaron los ODS",
+          "Se habló por primera vez del impacto humano"
+        ],
+        correcta: 0
+      },
+      {
+        q: "¿Cuántos Objetivos de Desarrollo Sostenible existen?",
+        opciones: ["8", "17", "25"],
+        correcta: 1
+      },
+      {
+        q: "¿Para qué año se deben alcanzar los ODS?",
+        opciones: ["2030", "2025", "2050"],
+        correcta: 0
+      }
+    ];
+
+    let actual = 0;
+
+    function mostrarPregunta() {
+      const p = preguntas[actual];
+      document.getElementById("question").textContent = p.q;
+      const cont = document.getElementById("answers");
+      cont.innerHTML = "";
+      p.opciones.forEach((op, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = op;
+        btn.onclick = () => verificar(i);
+        cont.appendChild(btn);
+      });
+      document.getElementById("feedback").textContent = "";
+    }
+
+    function verificar(i) {
+      const p = preguntas[actual];
+      const feedback = document.getElementById("feedback");
+      if (i === p.correcta) {
+        feedback.textContent = "✅ ¡Correcto!";
+        feedback.style.color = "green";
+      } else {
+        feedback.textContent = "❌ Incorrecto";
+        feedback.style.color = "red";
+      }
+      setTimeout(() => {
+        actual++;
+        if (actual < preguntas.length) {
+          mostrarPregunta();
+        } else {
+          document.getElementById("question").textContent = "🎉 ¡Juego terminado!";
+          document.getElementById("answers").innerHTML = "";
+          feedback.textContent = "Has repasado toda la lección.";
+        }
+      }, 1000);
+    }
+
+    mostrarPregunta();
+  </script>
+</body>
+</html>
