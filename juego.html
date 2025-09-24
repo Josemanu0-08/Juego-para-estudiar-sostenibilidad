@@ -2,112 +2,167 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Juego de Sostenibilidad 🌱</title>
+  <title>Juego: Memoriza Sostenibilidad 🌱</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #e8f5e9; text-align: center; }
-    h1 { color: #2e7d32; }
-    .quiz-box { background: white; padding: 20px; margin: 20px auto; width: 60%; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);}
-    button { margin: 5px; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; }
-    .correct { background: #66bb6a; color: white; }
-    .wrong { background: #ef5350; color: white; }
+    body { font-family: Arial, sans-serif; background:#f1f8e9; text-align:center; }
+    h1 { color:#2e7d32; }
+    .box { background:white; margin:20px auto; padding:20px; width:80%; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.2); }
+    button { margin:5px; padding:10px 20px; border:none; border-radius:8px; cursor:pointer; background:#81c784; color:white; }
+    button:hover { background:#66bb6a; }
+    textarea { width:90%; height:120px; margin-top:10px; padding:10px; border-radius:8px; border:1px solid #ccc; }
+    .hidden { display:none; }
+    .correct { color:green; }
+    .wrong { color:red; }
   </style>
 </head>
 <body>
-  <h1>🌍 Juego de la Sostenibilidad</h1>
-  <div class="quiz-box">
-    <p id="question">Pregunta aparecerá aquí</p>
-    <div id="answers"></div>
-    <p id="feedback"></p>
+  <h1>🌍 Juego: Memoriza la Sostenibilidad</h1>
+  <div class="box">
+    <p>Elige un modo de repaso:</p>
+    <button onclick="modoHuecos()">1️⃣ Huecos</button>
+    <button onclick="modoOrden()">2️⃣ Ordenar frases</button>
+    <button onclick="modoEscritura()">3️⃣ Escritura</button>
   </div>
+
+  <div class="box hidden" id="huecosBox">
+    <h2>Modo Huecos ✍️</h2>
+    <p id="huecoTexto"></p>
+    <input id="huecoInput" placeholder="Escribe la palabra que falta">
+    <button onclick="comprobarHueco()">Comprobar</button>
+    <p id="huecoFeedback"></p>
+  </div>
+
+  <div class="box hidden" id="ordenBox">
+    <h2>Modo Ordenar 🔀</h2>
+    <p>Haz clic en las frases en el orden correcto:</p>
+    <div id="frasesOpciones"></div>
+    <p id="ordenFeedback"></p>
+  </div>
+
+  <div class="box hidden" id="escrituraBox">
+    <h2>Modo Escritura 📝</h2>
+    <p id="escrituraTexto"></p>
+    <textarea id="escrituraInput" placeholder="Escribe aquí de memoria..."></textarea><br>
+    <button onclick="comprobarEscritura()">Comprobar</button>
+    <p id="escrituraFeedback"></p>
+  </div>
+
   <script>
-    const preguntas = [
-      {
-        q: "¿Qué significa sostenibilidad?",
-        opciones: [
-          "Satisfacer necesidades presentes sin comprometer las del futuro",
-          "Usar todos los recursos disponibles rápidamente",
-          "Fomentar solo el crecimiento económico"
-        ],
-        correcta: 0
-      },
-      {
-        q: "¿Qué grupo creó el Club de Roma en 1968?",
-        opciones: [
-          "Un club de fútbol europeo",
-          "Un grupo de expertos que alertó sobre problemas globales",
-          "Una asociación de empresas tecnológicas"
-        ],
-        correcta: 1
-      },
-      {
-        q: "¿Qué documento definió en 1987 el desarrollo sostenible?",
-        opciones: [
-          "Cumbre de Estocolmo",
-          "Informe Meadows",
-          "Informe Brundtland"
-        ],
-        correcta: 2
-      },
-      {
-        q: "¿Qué sucedió en la Cumbre de Río de 1992?",
-        opciones: [
-          "Se firmaron acuerdos sobre medioambiente, biodiversidad y bosques",
-          "Se lanzaron los ODS",
-          "Se habló por primera vez del impacto humano"
-        ],
-        correcta: 0
-      },
-      {
-        q: "¿Cuántos Objetivos de Desarrollo Sostenible existen?",
-        opciones: ["8", "17", "25"],
-        correcta: 1
-      },
-      {
-        q: "¿Para qué año se deben alcanzar los ODS?",
-        opciones: ["2030", "2025", "2050"],
-        correcta: 0
+    const texto = `1. Introducción:
+Hoy vamos a hablar de sostenibilidad aplicada al sistema productivo. 
+La sostenibilidad significa satisfacer las necesidades de hoy sin poner en riesgo las del mañana. 
+Es decir, aprovechar los recursos sin agotarlos para que las futuras generaciones también puedan disfrutar de ellos. 
+Este tema nos mostrará cómo nació la idea de sostenibilidad, qué objetivos existen a nivel mundial, qué papel tiene la ONU y cómo también las empresas forman parte de este compromiso. 
+Al final veremos que no se trata solo de gobiernos, sino de un trabajo conjunto entre países, empresas y ciudadanos.
+
+2. Antecedentes y concepto:
+En los años 70 empezó a crecer la preocupación por el impacto del ser humano en la Tierra. 
+En 1968 se creó el Club de Roma, un grupo de expertos que alertó sobre los problemas globales. 
+En 1972, el Informe Meadows habló de los límites del crecimiento, es decir, que si seguimos creciendo sin control, los recursos del planeta no serán suficientes. 
+Ese mismo año, en la Cumbre de Estocolmo, se habló por primera vez del impacto humano en la naturaleza. 
+En 1987, el Informe Brundtland definió el desarrollo sostenible como aquel que satisface las necesidades del presente sin comprometer las del futuro. 
+En 1992, en la Cumbre de Río, se firmaron acuerdos muy importantes sobre medioambiente, biodiversidad y bosques. 
+Todo esto fue dando forma a la idea de sostenibilidad que tenemos hoy.
+
+3. Agenda Mundial:
+En el año 2000 la ONU lanzó los Objetivos del Milenio, 8 metas que debían cumplirse para 2015. 
+Entre ellas estaban reducir la pobreza extrema, mejorar la igualdad, reducir la mortalidad infantil, frenar enfermedades y aumentar el acceso a agua potable y saneamiento. 
+Aunque no se cumplieron todas, se lograron avances importantes, como reducir la pobreza a la mitad. 
+En 2015 se lanzaron los Objetivos de Desarrollo Sostenible, mucho más amplios: son 17 objetivos con 169 metas, que deben alcanzarse en 2030. 
+Estos forman la Agenda 2030, un plan global para proteger el planeta y mejorar la vida de las personas.`
+
+    // ---- Modo Huecos ----
+    const palabras = texto.split(" ");
+    let indiceHueco = Math.floor(Math.random() * palabras.length);
+
+    function modoHuecos(){
+      ocultar();
+      document.getElementById("huecosBox").classList.remove("hidden");
+      mostrarHueco();
+    }
+
+    function mostrarHueco(){
+      let temp = palabras.slice();
+      temp[indiceHueco] = "____";
+      document.getElementById("huecoTexto").textContent = temp.slice(Math.max(0, indiceHueco-10), indiceHueco+10).join(" ");
+      document.getElementById("huecoFeedback").textContent = "";
+      document.getElementById("huecoInput").value = "";
+    }
+
+    function comprobarHueco(){
+      const input = document.getElementById("huecoInput").value.trim();
+      if(input.toLowerCase() === palabras[indiceHueco].toLowerCase()){
+        document.getElementById("huecoFeedback").textContent = "✅ Correcto: " + palabras[indiceHueco];
+        indiceHueco = Math.floor(Math.random() * palabras.length);
+        setTimeout(mostrarHueco, 1000);
+      } else {
+        document.getElementById("huecoFeedback").textContent = "❌ Incorrecto, intenta otra vez.";
       }
-    ];
+    }
 
-    let actual = 0;
+    // ---- Modo Ordenar ----
+    const frases = texto.split(". ");
+    let ordenCorrecto = [];
+    let seleccion = [];
 
-    function mostrarPregunta() {
-      const p = preguntas[actual];
-      document.getElementById("question").textContent = p.q;
-      const cont = document.getElementById("answers");
+    function modoOrden(){
+      ocultar();
+      document.getElementById("ordenBox").classList.remove("hidden");
+      let desorden = [...frases].sort(()=>Math.random()-0.5).slice(0,5);
+      ordenCorrecto = desorden.slice().sort((a,b)=>frases.indexOf(a)-frases.indexOf(b));
+      const cont = document.getElementById("frasesOpciones");
       cont.innerHTML = "";
-      p.opciones.forEach((op, i) => {
+      seleccion = [];
+      desorden.forEach(f=>{
         const btn = document.createElement("button");
-        btn.textContent = op;
-        btn.onclick = () => verificar(i);
+        btn.textContent = f.slice(0,60)+"...";
+        btn.onclick = ()=>{ seleccion.push(f); btn.disabled=true; comprobarOrden(); }
         cont.appendChild(btn);
       });
-      document.getElementById("feedback").textContent = "";
     }
 
-    function verificar(i) {
-      const p = preguntas[actual];
-      const feedback = document.getElementById("feedback");
-      if (i === p.correcta) {
-        feedback.textContent = "✅ ¡Correcto!";
-        feedback.style.color = "green";
-      } else {
-        feedback.textContent = "❌ Incorrecto";
-        feedback.style.color = "red";
+    function comprobarOrden(){
+      if(seleccion.length === ordenCorrecto.length){
+        let ok = seleccion.every((f,i)=>f===ordenCorrecto[i]);
+        document.getElementById("ordenFeedback").textContent = ok ? "✅ Orden correcto" : "❌ Orden incorrecto";
+        setTimeout(modoOrden,2000);
       }
-      setTimeout(() => {
-        actual++;
-        if (actual < preguntas.length) {
-          mostrarPregunta();
-        } else {
-          document.getElementById("question").textContent = "🎉 ¡Juego terminado!";
-          document.getElementById("answers").innerHTML = "";
-          feedback.textContent = "Has repasado toda la lección.";
-        }
-      }, 1000);
     }
 
-    mostrarPregunta();
+    // ---- Modo Escritura ----
+    const bloques = texto.split("\n\n");
+    let indiceBloque = 0;
+
+    function modoEscritura(){
+      ocultar();
+      document.getElementById("escrituraBox").classList.remove("hidden");
+      mostrarBloque();
+    }
+
+    function mostrarBloque(){
+      document.getElementById("escrituraTexto").textContent = "Escribe este bloque ("+(indiceBloque+1)+"/"+bloques.length+")";
+      document.getElementById("escrituraInput").value="";
+      document.getElementById("escrituraFeedback").textContent="";
+    }
+
+    function comprobarEscritura(){
+      const input = document.getElementById("escrituraInput").value.trim();
+      const original = bloques[indiceBloque].trim();
+      if(input === original){
+        document.getElementById("escrituraFeedback").textContent="✅ Perfecto";
+      } else {
+        document.getElementById("escrituraFeedback").textContent="❌ Revisa: \n"+original;
+      }
+      indiceBloque = (indiceBloque+1)%bloques.length;
+      setTimeout(mostrarBloque,2000);
+    }
+
+    // ---- Auxiliar ----
+    function ocultar(){
+      document.getElementById("huecosBox").classList.add("hidden");
+      document.getElementById("ordenBox").classList.add("hidden");
+      document.getElementById("escrituraBox").classList.add("hidden");
+    }
   </script>
 </body>
 </html>
